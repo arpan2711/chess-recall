@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Chess Recall — Pattern Memory Trainer</title>
+
+<!-- chessboard.js styles (CDN) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css"
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+  :root {
+    --bg:        #1b1f27;
+    --panel:     #242a36;
+    --panel-2:   #2d3543;
+    --line:      #3a4456;
+    --text:      #e8edf5;
+    --muted:     #9aa6b8;
+    --accent:    #5b9bd5;
+    --accent-2:  #6aa84f;
+    --easy:      #6aa84f;
+    --medium:    #e0a83c;
+    --hard:      #cc5b5b;
+    --green:     #6aa84f;
+    --red:       #cc4747;
+    --yellow:    #e6be3c;
+    --light-sq:  #eadfc7;
+    --dark-sq:   #9b7b53;
+    --radius:    14px;
+    --shadow:    0 6px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #232a37, var(--bg));
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 22px 16px 60px; }
+
+  header.app {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 18px;
+  }
+  header.app h1 {
+    font-size: 1.35rem; margin: 0; letter-spacing: .3px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  header.app .logo { font-size: 1.5rem; }
+  .subtle { color: var(--muted); font-size: .9rem; }
+
+  /* Banner for data-source notices */
+  #banner {
+    display: none; margin-bottom: 16px; padding: 10px 14px;
+    background: #2a3320; border: 1px solid #46612c; color: #cfe6b5;
+    border-radius: 10px; font-size: .85rem; line-height: 1.4;
+  }
+  #banner code { background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 5px; }
+
+  /* Screens */
+  .screen { display: none; animation: fade .25s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Buttons */
+  button {
+    font: inherit; cursor: pointer; border: none; border-radius: 10px;
+    padding: 11px 18px; color: var(--text); background: var(--panel-2);
+    border: 1px solid var(--line); transition: transform .08s ease, background .15s ease, border-color .15s;
+  }
+  button:hover { background: #34404f; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); border-color: #4a87bf; color: #fff; font-weight: 600; }
+  button.primary:hover { background: #6aa9df; }
+  button.good { background: var(--accent-2); border-color: #58913f; color: #fff; font-weight: 600; }
+  button.good:hover { background: #79b85e; }
+  button.ghost { background: transparent; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+  /* Home cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 6px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; cursor: pointer; position: relative; overflow: hidden;
+    transition: transform .12s ease, border-color .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card .tier-tag {
+    display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .card.easy   .tier-tag { background: rgba(106,168,79,.18);  color: var(--easy); }
+  .card.medium .tier-tag { background: rgba(224,168,60,.18);  color: var(--medium); }
+  .card.hard   .tier-tag { background: rgba(204,91,91,.18);   color: var(--hard); }
+  .card h3 { margin: 2px 0 8px; font-size: 1.25rem; }
+  .card p  { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .card .best { font-size: .85rem; color: var(--text); }
+  .card .best b { color: var(--accent-2); }
+  .card .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+  .card.easy   .stripe { background: var(--easy); }
+  .card.medium .stripe { background: var(--medium); }
+  .card.hard   .stripe { background: var(--hard); }
+
+  .home-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Phase headings */
+  .phase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .phase-head h2 { margin: 0; font-size: 1.3rem; }
+  .pill {
+    font-size: .72rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .pill.easy   { background: rgba(106,168,79,.18); color: var(--easy); }
+  .pill.medium { background: rgba(224,168,60,.18); color: var(--medium); }
+  .pill.hard   { background: rgba(204,91,91,.18);  color: var(--hard); }
+
+  /* Board container */
+  .board-stage { max-width: 440px; margin: 0 auto; }
+  .board-host { width: 100%; }
+
+  /* Timer */
+  .controls { max-width: 440px; margin: 16px auto 0; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  .toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; cursor: pointer; user-select: none; }
+  .toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  .hint { text-align: center; color: var(--muted); font-size: .88rem; margin: 10px auto 0; max-width: 460px; line-height: 1.5; }
+
+  /* Spare-piece tray polish (chessboard.js renders the actual trays) */
+  .spare-pieces-7492f { padding: 4px 0; }
+
+  /* Score screen */
+  .score-head { text-align: center; margin-bottom: 18px; }
+  .score-big { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+  .score-frac { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+  .verdict { margin-top: 8px; font-weight: 600; }
+
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin: 4px 0 6px; }
+  .compare .col { text-align: center; }
+  .compare .col h4 { margin: 0 0 10px; font-size: .95rem; color: var(--muted); font-weight: 600; letter-spacing: .4px; }
+
+  .mini-board {
+    display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+    width: 100%; max-width: 360px;
+    margin: 0 auto; aspect-ratio: 1 / 1; border: 3px solid #11141a; border-radius: 6px; overflow: hidden;
+  }
+  .mini-sq { position: relative; display: flex; align-items: center; justify-content: center; }
+  .mini-sq.light { background: var(--light-sq); }
+  .mini-sq.dark  { background: var(--dark-sq); }
+  .mini-sq.hl-correct { background: var(--green); }
+  .mini-sq.hl-wrong   { background: var(--red); }
+  .mini-sq.hl-missing { background: var(--red); }
+  .mini-sq.hl-extra   { background: var(--yellow); }
+  .mini-sq img { width: 88%; height: 88%; pointer-events: none; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0 4px; font-size: .82rem; color: var(--muted); }
+  .legend .key { display: inline-flex; align-items: center; gap: 7px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .swatch.green { background: var(--green); } .swatch.red { background: var(--red); } .swatch.yellow { background: var(--yellow); }
+
+  /* Stats */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .stat-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .stat-card h4 { margin: 0 0 12px; font-size: .95rem; display: flex; align-items: center; gap: 8px; }
+  .stat-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-easy { background: var(--easy); } .dot-medium { background: var(--medium); } .dot-hard { background: var(--hard); }
+
+  .global-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .big-stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-align: center; }
+  .big-stat .num { font-size: 2rem; font-weight: 800; }
+  .big-stat .lbl { color: var(--muted); font-size: .82rem; margin-top: 4px; }
+
+  .center { text-align: center; }
+  .danger-link { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: .82rem; padding: 4px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <h1><span class="logo">♞</span> Chess Recall</h1>
+    <span class="subtle">Pattern-memory trainer</span>
+  </header>
+
+  <div id="banner"></div>
+
+  <!-- ===================== HOME ===================== -->
+  <section id="screen-home" class="screen active">
+    <p class="subtle" style="margin-top:0">Study a real position, then rebuild it from memory. Pick a difficulty:</p>
+    <div class="cards">
+      <div class="card easy" data-diff="easy" role="button" tabindex="0">
+        <span class="stripe"></span>
+        <span class="tier-tag">Easy</span>
+        <h3>Endgames</h3>
+        <p>Up to 10 pieces. Pawns and a couple of major pieces. Endgame territory.</p>
+        <div class="best" data-best="easy">No attempts yet</div>
+      </div>
+      <div class="card medium" data-diff="medium" role="button" tabindex="0">
+        <span class="stripe"></span>
+        <span class="tier-tag">Medium</span>
+        <h3>Middlegames</h3>
+        <p>11–20 pieces. Mixed material and structure. A real middlegame.</p>
+        <div class="best" data-best="medium">No attempts yet</div>
+      </div>
+      <div class="card hard" data-diff="hard" role="button" tabindex="0">
+        <span class="stripe"></span>
+        <span class="tier-tag">Hard</span>
+        <h3>Dense boards</h3>
+        <p>21–28 pieces. Crowded early middlegames. A dense board to hold in your head.</p>
+        <div class="best" data-best="hard">No attempts yet</div>
+      </div>
+    </div>
+    <div class="home-actions">
+      <button id="btn-stats" class="ghost">📊 View stats</button>
+    </div>
+  </section>
+
+  <!-- ===================== STUDY ===================== -->
+  <section id="screen-study" class="screen">
+    <div class="phase-head">
+      <h2>Memorise this position</h2>
+      <span class="pill" id="study-pill"></span>
+    </div>
+
+    <div class="board-stage"><div id="studyBoard" class="board-host"></div></div>
+
+    <div class="controls">
+      <label class="toggle"><input type="checkbox" id="coordToggle" checked /> Show coordinates</label>
+      <button class="primary" id="btn-ready">I'm ready ▶</button>
+    </div>
+    <p class="hint">Take as long as you like. When you press <b>I'm ready</b>, the board clears and you'll rebuild it from memory.</p>
+  </section>
+
+  <!-- ===================== RECALL ===================== -->
+  <section id="screen-recall" class="screen">
+    <div class="phase-head">
+      <h2>Rebuild from memory</h2>
+      <span class="pill" id="recall-pill"></span>
+    </div>
+
+    <div class="board-stage"><div id="recallBoard" class="board-host"></div></div>
+
+    <p class="hint">Drag pieces from the trays above and below the board onto the squares. Drag a piece off the board to remove it. No time pressure here.</p>
+
+    <div class="controls">
+      <button class="ghost" id="btn-clear">Clear board</button>
+      <button class="good" id="btn-submit">Submit answer ✓</button>
+    </div>
+  </section>
+
+  <!-- ===================== SCORE ===================== -->
+  <section id="screen-score" class="screen">
+    <div class="score-head">
+      <div class="score-big" id="scorePct">0%</div>
+      <div class="score-frac" id="scoreFrac">0 / 0 pieces correct</div>
+      <div class="verdict" id="scoreVerdict"></div>
+    </div>
+
+    <div class="compare">
+      <div class="col">
+        <h4>YOUR ANSWER</h4>
+        <div class="mini-board" id="yourBoard"></div>
+      </div>
+      <div class="col">
+        <h4>CORRECT POSITION</h4>
+        <div class="mini-board" id="correctBoard"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="key"><span class="swatch green"></span> Correct piece</span>
+      <span class="key"><span class="swatch red"></span> Wrong or missing</span>
+      <span class="key"><span class="swatch yellow"></span> Extra piece (square should be empty)</span>
+    </div>
+
+    <div class="btn-row center" style="justify-content:center">
+      <button class="primary" id="btn-next">Next position ▶</button>
+      <button class="ghost" id="btn-change">Change difficulty</button>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section id="screen-stats" class="screen">
+    <div class="phase-head">
+      <h2>Your stats</h2>
+      <button class="ghost" id="btn-back-home">‹ Back</button>
+    </div>
+
+    <div class="global-stats">
+      <div class="big-stat"><div class="num" id="g-streak">0</div><div class="lbl">Current streak (&ge;80%)</div></div>
+      <div class="big-stat"><div class="num" id="g-beststreak">0</div><div class="lbl">Best streak</div></div>
+      <div class="big-stat"><div class="num" id="g-best">—</div><div class="lbl">Best score ever</div></div>
+      <div class="big-stat"><div class="num" id="g-total">0</div><div class="lbl">Total rounds</div></div>
+    </div>
+
+    <div class="stats-grid" id="tierStats"></div>
+
+    <div class="center" style="margin-top:24px">
+      <button class="danger-link" id="btn-reset">Reset all progress</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- jQuery (required by chessboard.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- chess.js (FEN validation) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- chessboard.js (board UI + spare pieces) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ *
+ *  Config
+ * ------------------------------------------------------------------ */
+const PIECE_THEME = "https://cdn.jsdelivr.net/gh/oakmac/chessboardjs@master/website/img/chesspieces/wikipedia/{piece}.png";
+const FILES = "abcdefgh";
+const STREAK_THRESHOLD = 80;       // % to count toward streak
+const STATS_KEY = "chessRecall.stats.v1";
+
+const TIER_LABEL = { easy: "Easy", medium: "Medium", hard: "Hard" };
+
+/* Built-in fallback set: used only when positions.json can't be fetched
+ * (e.g. the file is opened directly via file://). For the full ~50-position
+ * set, serve the folder over HTTP (see the banner that appears in that case). */
+const EMBEDDED_POSITIONS = [{"id":"0c329181","fen":"2B2K2/7k/2N5/p5bP/P7/3p4/2n5/8 b - - 5 96","difficulty":"easy","source_game":"synthetic","piece_count":10,"study_time_seconds":10},{"id":"32f59317","fen":"3k4/8/B4P2/1b1N3p/7P/p7/2K1R3/8 w - - 0 111","difficulty":"easy","source_game":"synthetic","piece_count":10,"study_time_seconds":10},{"id":"3eb0079a","fen":"3B4/7k/7r/p7/P1p1K3/5r2/8/8 w - - 2 104","difficulty":"easy","source_game":"synthetic","piece_count":8,"study_time_seconds":10},{"id":"5a7771f4","fen":"3k4/4N2P/5r2/1P6/3K4/5P2/5Nb1/1R6 b - - 0 95","difficulty":"easy","source_game":"synthetic","piece_count":10,"study_time_seconds":10},{"id":"6050bdf6","fen":"8/5B2/1k6/3b4/6PP/2b5/3K4/8 w - - 7 98","difficulty":"easy","source_game":"synthetic","piece_count":7,"study_time_seconds":10},{"id":"6a375a39","fen":"3k4/8/p1p5/2Pp4/1N4p1/7b/K3r3/8 w - - 1 109","difficulty":"easy","source_game":"synthetic","piece_count":10,"study_time_seconds":10},{"id":"247372a4","fen":"rk5N/8/7p/6p1/p7/P6P/R4K2/1N6 b - - 0 96","difficulty":"medium","source_game":"synthetic","piece_count":11,"study_time_seconds":8},{"id":"34cbd988","fen":"5b2/3R4/4p1kr/1PPNPpP1/B5bP/6P1/p2B2K1/n7 b - - 7 47","difficulty":"medium","source_game":"synthetic","piece_count":19,"study_time_seconds":8},{"id":"47216678","fen":"B1b4n/2k5/3N4/pr2p2p/1p2p2P/1P2N1p1/3K4/b7 w - - 6 64","difficulty":"medium","source_game":"synthetic","piece_count":17,"study_time_seconds":8},{"id":"4721e659","fen":"7R/2R1n1k1/3P4/1p3rPP/pK1p1p2/5N2/8/2B5 w - - 4 73","difficulty":"medium","source_game":"synthetic","piece_count":15,"study_time_seconds":8},{"id":"54392ab4","fen":"4r3/nk2p3/pB6/P6B/2PR3P/6P1/R2PK3/nN4N1 b - - 42 69","difficulty":"medium","source_game":"synthetic","piece_count":18,"study_time_seconds":8},{"id":"55ed764f","fen":"N7/3pk1BB/2p4n/5Pp1/2p3P1/3r3b/2K5/8 w - - 1 74","difficulty":"medium","source_game":"synthetic","piece_count":14,"study_time_seconds":8},{"id":"13649b20","fen":"r4br1/1kp3pp/1pb1q3/p3N3/NP1P4/4PPP1/1P1P3P/R1BK1B1R w - - 0 25","difficulty":"hard","source_game":"synthetic","piece_count":26,"study_time_seconds":6},{"id":"1e971326","fen":"1r2rb2/nb1k3p/p6P/P1pP4/1p2PBP1/1P6/2P1K1B1/R1NQ2R1 w - - 1 42","difficulty":"hard","source_game":"synthetic","piece_count":24,"study_time_seconds":6},{"id":"27961dd0","fen":"r1b3nr/1np1b2p/p4kp1/3Pq1N1/1PN2p1P/8/1B1K1PPR/1R1Q1B2 w - - 2 22","difficulty":"hard","source_game":"synthetic","piece_count":26,"study_time_seconds":6},{"id":"35cbc515","fen":"r7/r1n2p2/1npk3p/2ppp1pP/pP1PP1b1/PQN1B3/3K1P1R/1R5B w - - 7 45","difficulty":"hard","source_game":"synthetic","piece_count":27,"study_time_seconds":6},{"id":"51d5dbd4","fen":"2r1r3/p2k1pp1/b1pbp1n1/1p5p/3P1P2/P1n1N2P/1P1NBKPR/QRB5 b - - 8 30","difficulty":"hard","source_game":"synthetic","piece_count":28,"study_time_seconds":6},{"id":"64d48589","fen":"3q2nr/1r1bb1pp/P3k1P1/3p1p2/Rp3p2/1P5N/2NPP2P/2BQKB1R b K - 3 18","difficulty":"hard","source_game":"synthetic","piece_count":27,"study_time_seconds":6}];
+
+/* ------------------------------------------------------------------ *
+ *  State
+ * ------------------------------------------------------------------ */
+let ALL_POSITIONS = [];
+let studyBoard = null;
+let recallBoard = null;
+const current = { difficulty: null, position: null, lastId: null };
+
+/* ------------------------------------------------------------------ *
+ *  Tiny DOM helpers
+ * ------------------------------------------------------------------ */
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function showScreen(id) {
+  $$(".screen").forEach(s => s.classList.remove("active"));
+  $("#" + id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+/* ------------------------------------------------------------------ *
+ *  FEN helpers
+ * ------------------------------------------------------------------ */
+function boardPart(fen) { return fen.split(" ")[0]; }
+
+// 64 squares, rank 8 -> 1, file a -> h (matches a white-orientation board)
+function allSquares() {
+  const out = [];
+  for (let r = 8; r >= 1; r--) for (let f = 0; f < 8; f++) out.push(FILES[f] + r);
+  return out;
+}
+
+// Validate via chess.js so a bad FEN never breaks the app.
+function fenIsValid(fen) {
+  try { return new Chess().validate_fen(fen).valid; }
+  catch (e) { return false; }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Data loading (fetch positions.json, fall back to embedded)
+ * ------------------------------------------------------------------ */
+async function loadPositions() {
+  let raw = null, fromFetch = false;
+  try {
+    const res = await fetch("positions.json", { cache: "no-store" });
+    if (res.ok) { raw = await res.json(); fromFetch = true; }
+  } catch (e) { /* file:// or missing — fall back below */ }
+
+  if (!Array.isArray(raw) || raw.length === 0) raw = EMBEDDED_POSITIONS;
+
+  // Keep only well-formed, legal, in-range positions.
+  ALL_POSITIONS = raw.filter(p =>
+    p && p.fen && TIER_LABEL[p.difficulty] && fenIsValid(p.fen)
+  );
+
+  if (!fromFetch) {
+    const b = $("#banner");
+    b.style.display = "block";
+    b.innerHTML = "Using the built-in sample set (" + ALL_POSITIONS.length +
+      " positions). To load the full <code>positions.json</code>, serve this folder over HTTP — " +
+      "e.g. <code>python3 -m http.server</code> in this directory, then open " +
+      "<code>http://localhost:8000</code>.";
+  }
+}
+
+function poolFor(diff) { return ALL_POSITIONS.filter(p => p.difficulty === diff); }
+
+function pickPosition(diff) {
+  const pool = poolFor(diff);
+  if (pool.length === 0) return null;
+  if (pool.length === 1) return pool[0];
+  let pick;
+  do { pick = pool[Math.floor(Math.random() * pool.length)]; }
+  while (pick.id === current.lastId);
+  current.lastId = pick.id;
+  return pick;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Stats (localStorage)
+ * ------------------------------------------------------------------ */
+function blankStats() {
+  return {
+    perTier: {
+      easy:   { attempts: 0, sumPct: 0, best: 0 },
+      medium: { attempts: 0, sumPct: 0, best: 0 },
+      hard:   { attempts: 0, sumPct: 0, best: 0 }
+    },
+    currentStreak: 0,
+    bestStreak: 0,
+    bestEver: 0
+  };
+}
+
+function loadStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STATS_KEY));
+    if (s && s.perTier) return s;
+  } catch (e) { /* ignore */ }
+  return blankStats();
+}
+
+function saveStats(s) {
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
+}
+
+function recordResult(diff, pct) {
+  const s = loadStats();
+  const t = s.perTier[diff];
+  t.attempts += 1;
+  t.sumPct += pct;
+  t.best = Math.max(t.best, pct);
+  s.bestEver = Math.max(s.bestEver, pct);
+  if (pct >= STREAK_THRESHOLD) s.currentStreak += 1;
+  else s.currentStreak = 0;
+  s.bestStreak = Math.max(s.bestStreak, s.currentStreak);
+  saveStats(s);
+  return s;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Home
+ * ------------------------------------------------------------------ */
+function renderHome() {
+  const s = loadStats();
+  ["easy", "medium", "hard"].forEach(diff => {
+    const el = $('[data-best="' + diff + '"]');
+    const t = s.perTier[diff];
+    el.innerHTML = t.attempts > 0
+      ? "Best score: <b>" + Math.round(t.best) + "%</b> · " + t.attempts + " played"
+      : "No attempts yet";
+  });
+  showScreen("screen-home");
+}
+
+/* ------------------------------------------------------------------ *
+ *  Round flow
+ * ------------------------------------------------------------------ */
+function startDifficulty(diff) {
+  current.difficulty = diff;
+  current.lastId = null;
+  nextRound();
+}
+
+function nextRound() {
+  const pos = pickPosition(current.difficulty);
+  if (!pos) {
+    alert("No positions available for this difficulty.");
+    renderHome();
+    return;
+  }
+  current.position = pos;
+  beginStudy();
+}
+
+/* ---------- Study phase ---------- */
+function buildStudyBoard(showCoords) {
+  if (studyBoard) { studyBoard.destroy(); studyBoard = null; }
+  studyBoard = Chessboard("studyBoard", {
+    position: boardPart(current.position.fen),
+    draggable: false,
+    showNotation: showCoords,
+    pieceTheme: PIECE_THEME
+  });
+}
+
+function beginStudy() {
+  const diff = current.difficulty;
+  showScreen("screen-study");
+
+  $("#study-pill").className = "pill " + diff;
+  $("#study-pill").textContent = TIER_LABEL[diff];
+
+  // (Re)build the board now that the screen is visible (so width is known).
+  // No timer — the player studies for as long as they want, then hits "I'm ready".
+  buildStudyBoard($("#coordToggle").checked);
+}
+
+/* ---------- Recall phase ---------- */
+function beginRecall() {
+  if (studyBoard) { studyBoard.destroy(); studyBoard = null; }
+
+  const diff = current.difficulty;
+  showScreen("screen-recall");
+  $("#recall-pill").className = "pill " + diff;
+  $("#recall-pill").textContent = TIER_LABEL[diff];
+
+  if (recallBoard) { recallBoard.destroy(); recallBoard = null; }
+  recallBoard = Chessboard("recallBoard", {
+    position: {},                  // start empty — rebuild from memory
+    draggable: true,
+    dropOffBoard: "trash",         // drag a piece off to remove it
+    sparePieces: true,             // the piece tray (both colours, all types)
+    pieceTheme: PIECE_THEME
+  });
+}
+
+/* ---------- Scoring ---------- */
+function scorePosition(targetObj, userObj) {
+  const statuses = {};
+  let correct = 0;
+  for (const sq of allSquares()) {
+    const t = targetObj[sq];
+    const u = userObj[sq];
+    let st;
+    if (t && u && t === u)      { st = "correct"; correct++; }
+    else if (t && u)           { st = "wrong"; }    // wrong piece on a real square
+    else if (t && !u)          { st = "missing"; }  // you left a real square empty
+    else if (!t && u)          { st = "extra"; }    // piece where none belongs
+    else                       { st = "empty"; }
+    statuses[sq] = st;
+  }
+  const total = Object.keys(targetObj).length;
+  return { correct, total, pct: total ? (correct / total) * 100 : 0, statuses };
+}
+
+function submitRecall() {
+  const userObj   = recallBoard.position();                  // {square: 'wP', ...}
+  const targetObj = Chessboard.fenToObj(boardPart(current.position.fen));
+  const result = scorePosition(targetObj, userObj);
+
+  const s = recordResult(current.difficulty, result.pct);
+  renderScore(targetObj, userObj, result);
+}
+
+/* ---------- Score screen ---------- */
+function pieceImg(piece) {
+  return '<img alt="' + piece + '" src="' + PIECE_THEME.replace("{piece}", piece) + '">';
+}
+
+// statusFilter: set of statuses that should be colour-highlighted on this board.
+function renderStaticBoard(hostId, posObj, statuses, statusFilter) {
+  const host = $("#" + hostId);
+  host.innerHTML = "";
+  let i = 0;
+  for (const sq of allSquares()) {
+    const file = FILES.indexOf(sq[0]);
+    const rank = parseInt(sq[1], 10);
+    const isLight = (file + rank) % 2 === 0;
+    const cell = document.createElement("div");
+    cell.className = "mini-sq " + (isLight ? "light" : "dark");
+    const st = statuses[sq];
+    if (st && st !== "empty" && statusFilter.has(st)) cell.classList.add("hl-" + st);
+    if (posObj[sq]) cell.innerHTML = pieceImg(posObj[sq]);
+    host.appendChild(cell);
+    i++;
+  }
+}
+
+function renderScore(targetObj, userObj, result) {
+  showScreen("screen-score");
+
+  const pct = Math.round(result.pct);
+  $("#scorePct").textContent = pct + "%";
+  $("#scoreFrac").textContent = result.correct + " / " + result.total + " pieces correct";
+
+  const v = $("#scoreVerdict");
+  if (pct === 100)      { v.textContent = "Flawless recall! ♛"; v.style.color = "var(--green)"; }
+  else if (pct >= 80)   { v.textContent = "Great memory — streak counts!"; v.style.color = "var(--green)"; }
+  else if (pct >= 50)   { v.textContent = "Getting there."; v.style.color = "var(--medium)"; }
+  else                  { v.textContent = "Tough one — try another."; v.style.color = "var(--hard)"; }
+
+  // Your board: highlight everything (incl. extras). Correct board: no extras (those squares are empty in target).
+  renderStaticBoard("yourBoard",    userObj,   result.statuses, new Set(["correct", "wrong", "missing", "extra"]));
+  renderStaticBoard("correctBoard", targetObj, result.statuses, new Set(["correct", "wrong", "missing"]));
+}
+
+/* ------------------------------------------------------------------ *
+ *  Stats screen
+ * ------------------------------------------------------------------ */
+function renderStats() {
+  const s = loadStats();
+  const totalRounds = ["easy", "medium", "hard"].reduce((n, d) => n + s.perTier[d].attempts, 0);
+
+  $("#g-streak").textContent     = s.currentStreak;
+  $("#g-beststreak").textContent = s.bestStreak;
+  $("#g-best").textContent       = totalRounds ? Math.round(s.bestEver) + "%" : "—";
+  $("#g-total").textContent      = totalRounds;
+
+  const host = $("#tierStats");
+  host.innerHTML = "";
+  ["easy", "medium", "hard"].forEach(diff => {
+    const t = s.perTier[diff];
+    const avg = t.attempts ? Math.round(t.sumPct / t.attempts) : 0;
+    const card = document.createElement("div");
+    card.className = "stat-card";
+    card.innerHTML =
+      '<h4><span class="stat-dot dot-' + diff + '"></span> ' + TIER_LABEL[diff] + '</h4>' +
+      '<div class="stat-row"><span>Attempts</span><span>' + t.attempts + '</span></div>' +
+      '<div class="stat-row"><span>Average score</span><span>' + (t.attempts ? avg + "%" : "—") + '</span></div>' +
+      '<div class="stat-row"><span>Best score</span><span>' + (t.attempts ? Math.round(t.best) + "%" : "—") + '</span></div>';
+    host.appendChild(card);
+  });
+
+  showScreen("screen-stats");
+}
+
+/* ------------------------------------------------------------------ *
+ *  Events
+ * ------------------------------------------------------------------ */
+function wireEvents() {
+  $$(".card").forEach(card => {
+    const go = () => startDifficulty(card.dataset.diff);
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
+  $("#btn-stats").addEventListener("click", renderStats);
+  $("#btn-back-home").addEventListener("click", renderHome);
+
+  $("#coordToggle").addEventListener("change", e => {
+    // Rebuild the study board with/without coordinates, keeping the position.
+    if ($("#screen-study").classList.contains("active")) buildStudyBoard(e.target.checked);
+  });
+  $("#btn-ready").addEventListener("click", beginRecall);
+
+  $("#btn-clear").addEventListener("click", () => { if (recallBoard) recallBoard.clear(); });
+  $("#btn-submit").addEventListener("click", submitRecall);
+
+  $("#btn-next").addEventListener("click", () => { if (recallBoard) { recallBoard.destroy(); recallBoard = null; } nextRound(); });
+  $("#btn-change").addEventListener("click", () => {
+    if (recallBoard) { recallBoard.destroy(); recallBoard = null; }
+    renderHome();
+  });
+
+  $("#btn-reset").addEventListener("click", () => {
+    if (confirm("Reset all saved progress? This can't be undone.")) {
+      localStorage.removeItem(STATS_KEY);
+      renderStats();
+    }
+  });
+
+  // Keep live boards crisp on resize/orientation change.
+  let rt = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (studyBoard)  studyBoard.resize();
+      if (recallBoard) recallBoard.resize();
+    }, 120);
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ *  Boot
+ * ------------------------------------------------------------------ */
+(async function init() {
+  wireEvents();
+  await loadPositions();
+  renderHome();
+})();
+</script>
+</body>
+</html>

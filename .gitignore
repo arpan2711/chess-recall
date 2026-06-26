@@ -1,0 +1,15 @@
+# Local Claude Code tooling (machine-specific paths & settings)
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS junk
+.DS_Store
+
+# Lichess dumps (large; not committed)
+*.pgn
+*.pgn.zst
+*.pgn.bz2
+*.pgn.gz

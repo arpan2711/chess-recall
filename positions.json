@@ -1,0 +1,434 @@
+[
+  {
+    "id": "0c329181",
+    "fen": "2B2K2/7k/2N5/p5bP/P7/3p4/2n5/8 b - - 5 96",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "32f59317",
+    "fen": "3k4/8/B4P2/1b1N3p/7P/p7/2K1R3/8 w - - 0 111",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "3eb0079a",
+    "fen": "3B4/7k/7r/p7/P1p1K3/5r2/8/8 w - - 2 104",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 8,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "5a7771f4",
+    "fen": "3k4/4N2P/5r2/1P6/3K4/5P2/5Nb1/1R6 b - - 0 95",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "6050bdf6",
+    "fen": "8/5B2/1k6/3b4/6PP/2b5/3K4/8 w - - 7 98",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 7,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "6a375a39",
+    "fen": "3k4/8/p1p5/2Pp4/1N4p1/7b/K3r3/8 w - - 1 109",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "74162d42",
+    "fen": "6b1/8/7k/6p1/3n2P1/3B4/1K6/4R2n w - - 12 106",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 9,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "7706ddb1",
+    "fen": "8/8/P4BR1/3p3K/3P4/8/b7/4n2k w - - 13 96",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 9,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "8448a47b",
+    "fen": "n1k5/8/1q5K/P7/8/3p4/q4p2/8 w - - 6 108",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 8,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "8f7b6f8a",
+    "fen": "8/7R/4N3/7K/8/1k6/4r3/8 b - - 20 110",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 5,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "9b814586",
+    "fen": "8/6k1/1N4P1/2N5/8/b6P/Br6/6K1 w - - 1 96",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 9,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "bbadf32f",
+    "fen": "1k6/8/8/p2B1R1N/5p1B/5Pp1/8/6K1 b - - 0 97",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "bc7444ce",
+    "fen": "8/8/5K2/4P3/8/p7/1N5k/8 b - - 7 97",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 5,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "c2e461b7",
+    "fen": "3r4/8/6P1/2p5/Pp2b3/2k5/8/2K1b3 b - - 0 97",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 9,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "c32a0890",
+    "fen": "8/3Pr3/8/k6p/7P/5R1K/3b4/8 b - - 0 99",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 8,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "c7605c51",
+    "fen": "7r/6k1/4P3/pq6/P7/K7/5B2/8 b - - 0 96",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 8,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "df6deba1",
+    "fen": "8/bb6/4R3/5P2/PP3k2/7P/3K4/R7 w - - 0 92",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "f2539fd3",
+    "fen": "1k6/7n/8/1r5p/5P2/p2p4/1R1K4/7b w - - 4 95",
+    "difficulty": "easy",
+    "source_game": "synthetic",
+    "piece_count": 10,
+    "study_time_seconds": 10
+  },
+  {
+    "id": "247372a4",
+    "fen": "rk5N/8/7p/6p1/p7/P6P/R4K2/1N6 b - - 0 96",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 11,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "34cbd988",
+    "fen": "5b2/3R4/4p1kr/1PPNPpP1/B5bP/6P1/p2B2K1/n7 b - - 7 47",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 19,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "47216678",
+    "fen": "B1b4n/2k5/3N4/pr2p2p/1p2p2P/1P2N1p1/3K4/b7 w - - 6 64",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 17,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "4721e659",
+    "fen": "7R/2R1n1k1/3P4/1p3rPP/pK1p1p2/5N2/8/2B5 w - - 4 73",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 15,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "54392ab4",
+    "fen": "4r3/nk2p3/pB6/P6B/2PR3P/6P1/R2PK3/nN4N1 b - - 42 69",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 18,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "55ed764f",
+    "fen": "N7/3pk1BB/2p4n/5Pp1/2p3P1/3r3b/2K5/8 w - - 1 74",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 14,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "5e2fb230",
+    "fen": "4r3/6bp/N5kP/p1n5/pBPp1p1P/3P1p2/5K1R/7R w - - 9 69",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 19,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "84d9e02e",
+    "fen": "B2r1q2/6k1/1p5p/1b1rP2P/3P1pp1/2p3pQ/2N1N3/1nK5 b - - 1 74",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 20,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "8a5b3831",
+    "fen": "7k/3P3r/4p3/2r3b1/1Pp1P1p1/p1K2pP1/3P1R2/B7 b - - 1 73",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 17,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "8d7d9e88",
+    "fen": "7N/1kp5/1P1b4/2p2P2/2P2p1P/8/N3BK2/4rR2 b - - 2 70",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 15,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "8f5c39c4",
+    "fen": "1k6/pP1b4/P6P/8/4p2b/2P1p3/8/1K6 w - - 9 59",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 11,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "9ec140f5",
+    "fen": "8/R7/4n3/6p1/4ppP1/1n5K/3k3N/R7 b - - 5 108",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 11,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "d1928bdd",
+    "fen": "r7/1r6/2pk4/1p2n1P1/p1b1P2p/4PN2/6BP/2n1K3 b - - 17 61",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 17,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "e10e6872",
+    "fen": "3R1rn1/2r1k3/n1q1p3/P5Np/1p1NB3/2B5/P1P4P/K4R2 w - - 10 38",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 20,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "e2d96708",
+    "fen": "1N1b4/p7/P1q2p2/5r1k/3K1B2/2p3r1/6b1/8 w - - 0 59",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 13,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "eee2cf1b",
+    "fen": "2r5/2k5/1qP4P/1p1p1ppB/4r3/R3NP2/1n1K3R/8 w - - 0 56",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 17,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "ef3978ec",
+    "fen": "rn3bn1/pb2B3/2k5/5Ppr/8/4Kp2/P2P3P/1R3B1R w - - 2 22",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 19,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "f7795ea1",
+    "fen": "2Br4/1r6/1Pn1p1k1/7p/p2p2pP/P5P1/b7/1N3RK1 b - - 5 71",
+    "difficulty": "medium",
+    "source_game": "synthetic",
+    "piece_count": 18,
+    "study_time_seconds": 8
+  },
+  {
+    "id": "13649b20",
+    "fen": "r4br1/1kp3pp/1pb1q3/p3N3/NP1P4/4PPP1/1P1P3P/R1BK1B1R w - - 0 25",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 26,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "1e971326",
+    "fen": "1r2rb2/nb1k3p/p6P/P1pP4/1p2PBP1/1P6/2P1K1B1/R1NQ2R1 w - - 1 42",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 24,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "27961dd0",
+    "fen": "r1b3nr/1np1b2p/p4kp1/3Pq1N1/1PN2p1P/8/1B1K1PPR/1R1Q1B2 w - - 2 22",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 26,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "35cbc515",
+    "fen": "r7/r1n2p2/1npk3p/2ppp1pP/pP1PP1b1/PQN1B3/3K1P1R/1R5B w - - 7 45",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 27,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "51d5dbd4",
+    "fen": "2r1r3/p2k1pp1/b1pbp1n1/1p5p/3P1P2/P1n1N2P/1P1NBKPR/QRB5 b - - 8 30",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 28,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "64d48589",
+    "fen": "3q2nr/1r1bb1pp/P3k1P1/3p1p2/Rp3p2/1P5N/2NPP2P/2BQKB1R b K - 3 18",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 27,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "66822d98",
+    "fen": "rn2kN2/p1p5/8/1bPpPpbp/P4Pn1/2NPB3/6P1/3RKB2 w - - 1 31",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 23,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "723f38e9",
+    "fen": "r1b1k1nr/pp6/n1ppp1p1/4Bp1p/1bP1QP2/1P5P/P3P2R/RN1K1B2 b - - 3 19",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 28,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "83a3a2f6",
+    "fen": "r1b2b1r/1p1p2p1/pq2pk2/2p4p/PP3PB1/1nR1P1P1/2PPN3/1N2QK2 w - - 1 22",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 27,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "8901d56f",
+    "fen": "r1b1k1nr/p2p3p/n3p2b/1Np1Q1p1/2KP2P1/1P2P2B/2P1P2P/R5NR b - - 2 18",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 27,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "8f69d0d3",
+    "fen": "r3kr2/2pnpq1p/pp1P2p1/4np2/P2P1P2/2P1B2N/1P4KP/RN3R2 w - - 5 31",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 26,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "9b2dfc9e",
+    "fen": "5br1/3kp3/p3n1pp/3P1n1b/8/NP1P1P1P/1R1BN2R/2KB4 b - - 12 44",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 22,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "c1a5173a",
+    "fen": "r1q1k3/2p2p1r/b3p3/pp1p1P2/1P2N1P1/P2P3P/3R4/RN1K1B2 w - - 1 25",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 23,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "cdaf4136",
+    "fen": "4k1r1/pb4BQ/qp2P1p1/2p2p1p/PP2PKn1/2N5/1R1r2PP/R7 w - - 4 36",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 24,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "d025f97a",
+    "fen": "2b1knr1/r5P1/p1pp3N/1P2p3/2n1P2P/3P4/2PNB2P/R1K1Q1R1 w - - 0 28",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 24,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "d1758add",
+    "fen": "r1b2bk1/p2p2pr/1pn3q1/4Np1p/P1p2PPP/2P5/1P2P3/RN2KB1R b - - 0 30",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 27,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "f1cfdb52",
+    "fen": "1n2r2B/Qp3k1p/b1p2qpn/p4PP1/5PB1/bP1p2NP/3P4/RK4NR w - - 1 27",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 27,
+    "study_time_seconds": 6
+  },
+  {
+    "id": "f3b427d6",
+    "fen": "rnbk2nr/p1p3bp/1p1pp3/1P3p2/1Q5P/P2PP3/2PK1PB1/RNB4R w - - 0 16",
+    "difficulty": "hard",
+    "source_game": "synthetic",
+    "piece_count": 28,
+    "study_time_seconds": 6
+  }
+]
